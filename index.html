@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>สำหรับแฟนคนสวย ❤️</title>
 
 <style>
@@ -26,32 +27,40 @@ body{
 }
 
 button{
+    border:none;
+    border-radius:20px;
     padding:15px 30px;
     margin:10px;
-    border:none;
-    border-radius:15px;
     cursor:pointer;
+    transition:0.3s;
 }
 
 #yesBtn{
-    font-size:20px;
     background:#ff4d88;
     color:white;
+    font-size:20px;
 }
 
 #noBtn{
+    background:#d9d9d9;
     font-size:20px;
-    background:#dddddd;
 }
 
 img{
-    max-width:320px;
     width:90%;
+    max-width:320px;
     border-radius:20px;
 }
 
 h1,h2,p{
     color:#ff4d88;
+}
+
+#message{
+    font-size:22px;
+    font-weight:bold;
+    margin-top:20px;
+    min-height:40px;
 }
 
 .heart{
@@ -97,6 +106,8 @@ h1,h2,p{
 <button id="noBtn" onclick="notLove()">
     ไม่ 😈
 </button>
+
+<p id="message"></p>
 ```
 
 </div>
@@ -126,7 +137,9 @@ h1,h2,p{
 
 <h1>แฟนกำลังเศร้า 🥺</h1>
 
-<h2>ต้องการจุ๊บจากแฟน</h2>
+<h2>
+    ต้องการจุ๊บจากแฟน
+</h2>
 
 <p style="font-size:20px;">
     😘 จุ๊บค้างที่รูปแฟน 2 วินาที เพื่อให้แฟนหายงอน 😘
@@ -163,7 +176,9 @@ let yesSize = 20;
 function show(id){
 
     document.querySelectorAll(".page")
-    .forEach(page => page.classList.remove("active"));
+    .forEach(page =>
+        page.classList.remove("active")
+    );
 
     document.getElementById(id)
     .classList.add("active");
@@ -187,15 +202,25 @@ function notLove(){
     document.getElementById("yesBtn")
     .style.fontSize = yesSize + "px";
 
+    const msg =
+    document.getElementById("message");
+
     if(noCount === 1){
-        alert("แน่ใจนะ 🤨");
+
+        msg.innerHTML =
+        "🥺 แฟนเสียใจนะ";
+
     }
 
-    if(noCount === 2){
-        alert("คิดดีแล้วเหรอ 🥺");
+    else if(noCount === 2){
+
+        msg.innerHTML =
+        "😭 จะไม่รักจริงๆ เหรอ";
+
     }
 
-    if(noCount >= 3){
+    else if(noCount >= 3){
+
         show("page3");
     }
 }
@@ -254,7 +279,8 @@ function startKiss(){
     heartInterval =
     setInterval(createHeart,150);
 
-    kissTimer = setTimeout(()=>{
+    kissTimer =
+    setTimeout(()=>{
 
         clearInterval(heartInterval);
 
