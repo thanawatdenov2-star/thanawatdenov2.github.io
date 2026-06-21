@@ -25,7 +25,6 @@ body{
 
 button{
     padding:15px 30px;
-    font-size:20px;
     margin:10px;
     border:none;
     border-radius:15px;
@@ -33,20 +32,23 @@ button{
 }
 
 #yesBtn{
+    font-size:20px;
     background:#ff4d88;
     color:white;
 }
 
 #noBtn{
-    background:#ddd;
+    font-size:20px;
+    background:#dddddd;
 }
 
 img{
-    max-width:300px;
+    max-width:320px;
+    width:90%;
     border-radius:20px;
 }
 
-h1{
+h1,h2,p{
     color:#ff4d88;
 }
 </style>
@@ -55,148 +57,163 @@ h1{
 
 <body>
 
-<!-- หน้าแรก -->
-
 <div id="page1" class="page active">
-    <h1>คุณรักแฟนหรือไม่ ❤️</h1>
-    <p>ตอบดีมีรางวัลจากแฟนสุดหล่อของคุณ</p>
 
 ```
-<button id="yesBtn" onclick="love()">ใช่</button>
-<button id="noBtn" onclick="notLove()">ไม่</button>
-```
+<h1>คุณรักแฟนหรือไม่ ❤️</h1>
 
-</div>
+<p>
+    ตอบดีมีรางวัลจากแฟนสุดหล่อของคุณ 😎
+</p>
 
-<!-- หน้า GIF -->
-
-<div id="page2" class="page">
-    <h1>🎉 ยินดีด้วย 🎉</h1>
-
-```
-<!-- เปลี่ยนชื่อไฟล์เอง -->
-<img src="reward.gif">
-
-<h2>คุณได้รับรางวัลจุ๊บจากแฟนสุดหล่อ ❤️</h2>
-```
-
-</div>
-
-<!-- หน้าเศร้า -->
-
-<div id="page3" class="page">
-    <!-- เปลี่ยนชื่อไฟล์เอง -->
-    <img src="sad.jpg">
-
-```
-<h1>แฟนกำลังเศร้า 🥺</h1>
-<h2>ต้องการจุ๊บจากแฟน</h2>
-
-<button onclick="startMic()">
-    💋 กดเพื่อจุ๊บ
+<button id="yesBtn" onclick="love()">
+    ใช่ ❤️
 </button>
 
-<p id="status"></p>
+<button id="noBtn" onclick="notLove()">
+    ไม่ 😈
+</button>
 ```
 
 </div>
 
-<!-- หน้าจบ -->
+<div id="page2" class="page">
+
+```
+<h1>🎉 ยินดีด้วย 🎉</h1>
+
+<img src="reward.gif">
+
+<h2>
+    คุณได้รับรางวัลจุ๊บจากแฟนสุดหล่อ ❤️
+</h2>
+
+<button onclick="restartGame()">
+    🔄 เล่นใหม่
+</button>
+```
+
+</div>
+
+<div id="page3" class="page">
+
+```
+<img src="sad.jpg" id="kissImage">
+
+<h1>แฟนกำลังเศร้า 🥺</h1>
+
+<h2>ต้องการจุ๊บจากแฟน</h2>
+
+<p style="font-size:20px;">
+    💋 กดค้างที่รูป 2 วินาทีเพื่อจุ๊บแฟน 💋
+</p>
+
+<p id="status">
+    ❤️ แฟนกำลังรอจุ๊บอยู่ ❤️
+</p>
+```
+
+</div>
 
 <div id="page4" class="page">
-    <h1>🥰 เย้ โดนจุ๊บแล้ว 🥰</h1>
-    <h2>แฟนหายเศร้าแล้ว ❤️</h2>
+
+```
+<h1>🥰 เย้ โดนจุ๊บแล้ว 🥰</h1>
+
+<h2>
+    แฟนหายเศร้าแล้ว ❤️
+</h2>
+
+<button onclick="restartGame()">
+    🔄 เล่นใหม่
+</button>
+```
+
 </div>
 
 <script>
 
-let noCount=0;
-let yesSize=20;
+let noCount = 0;
+let yesSize = 20;
 
 function show(id){
+
     document.querySelectorAll(".page")
-    .forEach(p=>p.classList.remove("active"));
+    .forEach(page => page.classList.remove("active"));
 
     document.getElementById(id)
     .classList.add("active");
+
+    if(id === "page3"){
+        setupKiss();
+    }
 }
 
 function love(){
-    show("page2");
 
-    setTimeout(()=>{
-        alert("❤️ จุ๊บจากแฟนสุดหล่อ ❤️");
-    },2000);
+    show("page2");
 }
 
 function notLove(){
 
     noCount++;
 
-    yesSize += 20;
+    yesSize += 15;
 
     document.getElementById("yesBtn")
-    .style.fontSize = yesSize+"px";
+    .style.fontSize = yesSize + "px";
 
-    if(noCount==1){
+    if(noCount === 1){
         alert("แน่ใจนะ 🤨");
     }
 
-    if(noCount==2){
+    if(noCount === 2){
         alert("คิดดีแล้วเหรอ 🥺");
     }
 
-    if(noCount>=3){
+    if(noCount >= 3){
         show("page3");
     }
 }
 
-async function startMic(){
+let kissTimer;
 
-    document.getElementById("status").innerText =
-    "ส่งเสียงจุ๊บใส่ไมค์เลย 💋";
+function setupKiss(){
 
-    try{
+    const img =
+    document.getElementById("kissImage");
 
-        const stream =
-        await navigator.mediaDevices.getUserMedia({
-            audio:true
-        });
+    img.onmousedown = startKiss;
+    img.ontouchstart = startKiss;
 
-        const audioContext =
-        new AudioContext();
+    img.onmouseup = stopKiss;
+    img.ontouchend = stopKiss;
+    img.onmouseleave = stopKiss;
+}
 
-        const source =
-        audioContext.createMediaStreamSource(stream);
+function startKiss(){
 
-        const analyser =
-        audioContext.createAnalyser();
+    document.getElementById("status")
+    .innerHTML = "🥰 จุ๊บอีกนิดนึง...";
 
-        source.connect(analyser);
+    kissTimer = setTimeout(()=>{
 
-        const data =
-        new Uint8Array(analyser.frequencyBinCount);
+        show("page4");
 
-        const check = setInterval(()=>{
+    },2000);
+}
 
-            analyser.getByteFrequencyData(data);
+function stopKiss(){
 
-            let volume =
-            data.reduce((a,b)=>a+b)/data.length;
+    clearTimeout(kissTimer);
 
-            if(volume>30){
+    document.getElementById("status")
+    .innerHTML = "💋 กดค้างให้ครบ 2 วินาทีนะ";
+}
 
-                clearInterval(check);
+function restartGame(){
 
-                show("page4");
-            }
-
-        },200);
-
-    }catch(e){
-
-        alert("ต้องอนุญาตไมค์ก่อนนะ ❤️");
-    }
+    location.reload();
 }
 
 </script>
