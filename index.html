@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สำหรับแฟนคนสวย ❤️</title>
+
+<style>
+body{
+    font-family:sans-serif;
+    text-align:center;
+    background:#ffe6ee;
+    margin:0;
+    padding:20px;
+}
+
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    margin:10px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+#yesBtn{
+    background:#ff4d88;
+    color:white;
+}
+
+#noBtn{
+    background:#ddd;
+}
+
+img{
+    max-width:300px;
+    border-radius:20px;
+}
+
+h1{
+    color:#ff4d88;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- หน้าแรก -->
+
+<div id="page1" class="page active">
+    <h1>คุณรักแฟนหรือไม่ ❤️</h1>
+    <p>ตอบดีมีรางวัลจากแฟนสุดหล่อของคุณ</p>
+
+```
+<button id="yesBtn" onclick="love()">ใช่</button>
+<button id="noBtn" onclick="notLove()">ไม่</button>
+```
+
+</div>
+
+<!-- หน้า GIF -->
+
+<div id="page2" class="page">
+    <h1>🎉 ยินดีด้วย 🎉</h1>
+
+```
+<!-- เปลี่ยนชื่อไฟล์เอง -->
+<img src="reward.gif">
+
+<h2>คุณได้รับรางวัลจุ๊บจากแฟนสุดหล่อ ❤️</h2>
+```
+
+</div>
+
+<!-- หน้าเศร้า -->
+
+<div id="page3" class="page">
+    <!-- เปลี่ยนชื่อไฟล์เอง -->
+    <img src="sad.jpg">
+
+```
+<h1>แฟนกำลังเศร้า 🥺</h1>
+<h2>ต้องการจุ๊บจากแฟน</h2>
+
+<button onclick="startMic()">
+    💋 กดเพื่อจุ๊บ
+</button>
+
+<p id="status"></p>
+```
+
+</div>
+
+<!-- หน้าจบ -->
+
+<div id="page4" class="page">
+    <h1>🥰 เย้ โดนจุ๊บแล้ว 🥰</h1>
+    <h2>แฟนหายเศร้าแล้ว ❤️</h2>
+</div>
+
+<script>
+
+let noCount=0;
+let yesSize=20;
+
+function show(id){
+    document.querySelectorAll(".page")
+    .forEach(p=>p.classList.remove("active"));
+
+    document.getElementById(id)
+    .classList.add("active");
+}
+
+function love(){
+    show("page2");
+
+    setTimeout(()=>{
+        alert("❤️ จุ๊บจากแฟนสุดหล่อ ❤️");
+    },2000);
+}
+
+function notLove(){
+
+    noCount++;
+
+    yesSize += 20;
+
+    document.getElementById("yesBtn")
+    .style.fontSize = yesSize+"px";
+
+    if(noCount==1){
+        alert("แน่ใจนะ 🤨");
+    }
+
+    if(noCount==2){
+        alert("คิดดีแล้วเหรอ 🥺");
+    }
+
+    if(noCount>=3){
+        show("page3");
+    }
+}
+
+async function startMic(){
+
+    document.getElementById("status").innerText =
+    "ส่งเสียงจุ๊บใส่ไมค์เลย 💋";
+
+    try{
+
+        const stream =
+        await navigator.mediaDevices.getUserMedia({
+            audio:true
+        });
+
+        const audioContext =
+        new AudioContext();
+
+        const source =
+        audioContext.createMediaStreamSource(stream);
+
+        const analyser =
+        audioContext.createAnalyser();
+
+        source.connect(analyser);
+
+        const data =
+        new Uint8Array(analyser.frequencyBinCount);
+
+        const check = setInterval(()=>{
+
+            analyser.getByteFrequencyData(data);
+
+            let volume =
+            data.reduce((a,b)=>a+b)/data.length;
+
+            if(volume>30){
+
+                clearInterval(check);
+
+                show("page4");
+            }
+
+        },200);
+
+    }catch(e){
+
+        alert("ต้องอนุญาตไมค์ก่อนนะ ❤️");
+    }
+}
+
+</script>
+
+</body>
+</html>
