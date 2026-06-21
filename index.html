@@ -7,12 +7,14 @@
 <title>สำหรับแฟนคนสวย ❤️</title>
 
 <style>
+
 body{
     font-family:sans-serif;
     text-align:center;
     background:#ffe6ee;
     margin:0;
     padding:20px;
+    overflow-x:hidden;
 }
 
 .page{
@@ -51,6 +53,28 @@ img{
 h1,h2,p{
     color:#ff4d88;
 }
+
+.heart{
+    position:fixed;
+    font-size:30px;
+    pointer-events:none;
+    animation:floatUp 2s linear forwards;
+    z-index:999;
+}
+
+@keyframes floatUp{
+
+    0%{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+    100%{
+        opacity:0;
+        transform:translateY(-150px) scale(1.5);
+    }
+}
+
 </style>
 
 </head>
@@ -105,7 +129,7 @@ h1,h2,p{
 <h2>ต้องการจุ๊บจากแฟน</h2>
 
 <p style="font-size:20px;">
-    💋 กดค้างที่รูป 2 วินาทีเพื่อจุ๊บแฟน 💋
+    😘 จุ๊บค้างที่รูปแฟน 2 วินาที เพื่อให้แฟนหายงอน 😘
 </p>
 
 <p id="status">
@@ -177,6 +201,7 @@ function notLove(){
 }
 
 let kissTimer;
+let heartInterval;
 
 function setupKiss(){
 
@@ -191,12 +216,47 @@ function setupKiss(){
     img.onmouseleave = stopKiss;
 }
 
+function createHeart(){
+
+    const heart =
+    document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "❤️";
+
+    const img =
+    document.getElementById("kissImage");
+
+    const rect =
+    img.getBoundingClientRect();
+
+    heart.style.left =
+    (rect.left + rect.width/2 +
+    (Math.random()*80-40)) + "px";
+
+    heart.style.top =
+    (rect.top + rect.height/2) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },2000);
+}
+
 function startKiss(){
 
     document.getElementById("status")
-    .innerHTML = "🥰 จุ๊บอีกนิดนึง...";
+    .innerHTML =
+    "😘 กำลังโดนจุ๊บอยู่...";
+
+    heartInterval =
+    setInterval(createHeart,150);
 
     kissTimer = setTimeout(()=>{
+
+        clearInterval(heartInterval);
 
         show("page4");
 
@@ -207,8 +267,11 @@ function stopKiss(){
 
     clearTimeout(kissTimer);
 
+    clearInterval(heartInterval);
+
     document.getElementById("status")
-    .innerHTML = "💋 กดค้างให้ครบ 2 วินาทีนะ";
+    .innerHTML =
+    "💋 จุ๊บค้างให้ครบ 2 วินาทีนะ";
 }
 
 function restartGame(){
